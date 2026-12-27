@@ -89,7 +89,7 @@ try {
     $modsResult.Add([ordered]@{
         id             = "ultirpg-client"
         name           = "UltiRPG Client"
-        description    = "전용 스킬·메뉴 단축키 모드"
+        description    = "전용 스킬·메뉴 단축키, 스킬 HUD, 대화창 모드"
         category       = "required"
         defaultEnabled = $true
         version        = "0.1.0"
