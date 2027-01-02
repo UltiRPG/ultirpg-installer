@@ -62,7 +62,7 @@ $modDefinitions = @(
     @{ id = "ferrite-core"; name = "FerriteCore"; description = "메모리 사용량 절감"; category = "optimization"; defaultEnabled = $true },
     @{ id = "modmenu"; name = "Mod Menu"; description = "인게임 모드 목록 및 설정 메뉴"; category = "optimization"; defaultEnabled = $true },
 
-    @{ id = "iris"; name = "Iris Shaders"; description = "셰이더 사용 지원"; category = "optional"; defaultEnabled = $true },
+    @{ id = "iris"; name = "Iris Shaders"; description = "셰이더 지원 (Complementary Unbound 기본 적용)"; category = "optional"; defaultEnabled = $true },
     @{ id = "journeymap"; name = "JourneyMap"; description = "실시간 미니맵 및 월드맵"; category = "optional"; defaultEnabled = $true }
 )
 

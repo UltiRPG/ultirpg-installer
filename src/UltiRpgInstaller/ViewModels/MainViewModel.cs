@@ -18,6 +18,7 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly LauncherProfileService _profileService;
     private readonly ModInstallerService _modService;
     private readonly GameOptionsService _gameOptionsService;
+    private readonly IrisConfigService _irisConfigService;
     private readonly string? _explicitManifestSource;
     private readonly double _totalRamGiB;
 
@@ -38,6 +39,7 @@ public sealed partial class MainViewModel : ObservableObject
         _profileService = new LauncherProfileService();
         _modService = new ModInstallerService(_httpClient);
         _gameOptionsService = new GameOptionsService();
+        _irisConfigService = new IrisConfigService();
 
         _totalRamGiB = SystemMemoryService.GetTotalPhysicalMemoryGiB();
         RamOptions = SystemMemoryService.BuildRamOptions(_totalRamGiB);
@@ -272,6 +274,7 @@ public sealed partial class MainViewModel : ObservableObject
 
             List<ExtraFileEntry> selectedExtraFiles = _manifest.Files
                 .Where(f => !f.Optional || f.DefaultEnabled)
+                .Where(f => string.IsNullOrEmpty(f.RequiresMod) || selectedMods.Any(m => m.Id == f.RequiresMod))
                 .ToList();
 
             await _modService.InstallAsync(
@@ -290,6 +293,16 @@ public sealed partial class MainViewModel : ObservableObject
                 _manifest.GameOptions,
                 logProgress,
                 ct);
+
+            ExtraFileEntry? defaultShader = selectedExtraFiles.FirstOrDefault(f => f.DefaultShaderPack);
+            if (defaultShader is not null)
+            {
+                await _irisConfigService.ApplyDefaultShaderPackAsync(
+                    gameDir,
+                    defaultShader.Filename,
+                    logProgress,
+                    ct);
+            }
 
             OverallProgress = 100;
             IsInstallCompleted = true;

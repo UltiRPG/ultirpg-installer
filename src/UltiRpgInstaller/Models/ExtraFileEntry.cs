@@ -39,4 +39,10 @@ public sealed class ExtraFileEntry
 
     [JsonPropertyName("overwrite")]
     public bool Overwrite { get; set; } = true;
+
+    [JsonPropertyName("requiresMod")]
+    public string? RequiresMod { get; set; }
+
+    [JsonPropertyName("defaultShaderPack")]
+    public bool DefaultShaderPack { get; set; }
 }

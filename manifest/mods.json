@@ -221,7 +221,7 @@
                  {
                      "id":  "iris",
                      "name":  "Iris Shaders",
-                     "description":  "셰이더 사용 지원",
+                     "description":  "셰이더 지원 (Complementary Unbound 기본 적용)",
                      "category":  "optional",
                      "defaultEnabled":  true,
                      "version":  "1.8.14-beta.1+1.21.1-fabric",
@@ -246,6 +246,22 @@
                  }
              ],
     "files":  [
+                  {
+                      "id":  "complementary-unbound",
+                      "name":  "Complementary Unbound",
+                      "description":  "기본 셰이더팩 (Complementary Development)",
+                      "targetDir":  "shaderpacks",
+                      "filename":  "ComplementaryUnbound_r5.10.1.zip",
+                      "url":  "https://cdn.modrinth.com/data/R6NEzAwj/versions/6R8q1g3h/ComplementaryUnbound_r5.10.1.zip",
+                      "size":  567670,
+                      "sha256":  "1e0f191d15966f70f5369217a61230b2d6b13975921503ff6dd1cd9f7d2759c4",
+                      "sha512":  "a4dd92aad49c96db70c12e5958febb45aea39db9d05705b9e7cab564c3e24c7b41ed39ce900a955747f2505728198b996320117429a26854781ec47264dbad02",
+                      "optional":  false,
+                      "defaultEnabled":  true,
+                      "overwrite":  true,
+                      "requiresMod":  "iris",
+                      "defaultShaderPack":  true
+                  },
                   {
                       "id":  "journeymap-config-core",
                       "name":  "JourneyMap 설정 (journeymap.core.config)",

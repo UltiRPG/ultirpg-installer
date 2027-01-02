@@ -21,6 +21,7 @@ Minecraft 1.21.1 (**Fabric 0.20.1**) 기반 **얼티메이트 RPG** 서버 유�
 - **독립 폴더 사용:** 기존 `.minecraft\mods`를 건드리지 않고 `.minecraft\UltiRPG` 독립 폴더를 사용하므로 기존 바닐라/다른 서버 모드와 충돌하지 않습니다.
 - **기존 런처 프로필 보호:** `launcher_profiles.json` 수정 전 자동 백업(`launcher_profiles.json.bak.*`)을 생성하며 다른 프로필은 변경하지 않습니다.
 - **게임 기본 설정 자동 적용:** 설치 시 `.minecraft\UltiRPG\options.txt`에 **한국어(`lang:ko_kr`)** 및 **GUI 크기 `4`(`guiScale:4`)**가 자동 적용됩니다.
+- **기본 셰이더팩 적용:** Iris Shaders를 선택하면 **Complementary Unbound**가 함께 설치되고 기본 셰이더로 켜집니다. 이미 고른 셰이더팩이 있으면 바꾸지 않습니다. PC 사양이 낮다면 설치할 때 Iris Shaders를 해제하거나 게임의 셰이더 설정에서 끄세요.
 
 ---
 
@@ -31,13 +32,18 @@ Minecraft 1.21.1 (**Fabric 0.20.1**) 기반 **얼티메이트 RPG** 서버 유�
 | **필수** | `Fabric API` | `0.116.19+1.21.1` | 모드 실행 필수 라이브러리 | 항상 포함 |
 | **필수** | `Simple Voice Chat` | `fabric-1.21.1-2.6.22` | 인게임 근접 음성 채팅 | 항상 포함 |
 | **필수** | `Korean Chat Patch` | `mc1.21-1.9.6-fabric` | 한글 채팅 입력 지원 | 항상 포함 |
-| **선택** | `Iris Shaders` | `1.8.14-beta.1+1.21.1-fabric` | 셰이더 사용 지원 | 기본 활성화 |
+| **선택** | `Iris Shaders` | `1.8.14-beta.1+1.21.1-fabric` | 셰이더 지원 (Complementary Unbound 기본 적용) | 기본 활성화 |
 | **선택** | `JourneyMap` | `1.21.1-6.0.11+fabric` | 실시간 미니맵 및 월드맵 | 기본 활성화 |
 | **최적화** | `Sodium` | `mc1.21.1-0.8.15-fabric` | 프레임 향상 및 그래픽 최적화 | 기본 활성화 |
 | **최적화** | `ImmediatelyFast` | `1.6.15+1.21.1-fabric` | 화면·엔티티 렌더링 최적화 | 기본 활성화 |
 | **최적화** | `Entity Culling` | `1.12.3` | 시야 밖 오브젝트 렌더링 생략 | 기본 활성화 |
 | **최적화** | `FerriteCore` | `7.0.3-fabric` | 메모리 사용량 절감 | 기본 활성화 |
 | **최적화** | `Mod Menu` | `11.0.5` | 인게임 모드 목록 및 설정 메뉴 | 기본 활성화 |
+
+### 포함 셰이더팩
+
+- **[Complementary Shaders - Unbound](https://modrinth.com/shader/complementary-unbound)** `r5.10.1` — 제작: [Complementary Development](https://www.complementary.dev/)
+- 설치기가 Modrinth에서 원본 파일을 수정 없이 내려받습니다. 이 구성에서 생기는 셰이더 문제는 셰이더 제작자가 아니라 얼티메이트 RPG에 문의해 주세요.
 
 ---
 

@@ -60,8 +60,16 @@ public sealed class ManifestServiceTests
             .ToList();
         Assert.Equal(boundKeyValues.Count, boundKeyValues.Distinct(StringComparer.Ordinal).Count());
 
-        Assert.Equal(8, manifest.Files.Count);
-        foreach (ExtraFileEntry file in manifest.Files)
+        ExtraFileEntry shader = Assert.Single(manifest.Files, f => f.DefaultShaderPack);
+        Assert.Equal("shaderpacks", shader.TargetDir);
+        Assert.Equal("iris", shader.RequiresMod);
+        // The pack's license forbids re-uploading it, so it must come from Modrinth.
+        Assert.StartsWith("https://cdn.modrinth.com/", shader.Url, StringComparison.Ordinal);
+        Assert.Matches(new Regex("^[0-9a-f]{64}$"), shader.Sha256);
+
+        List<ExtraFileEntry> journeyMapFiles = manifest.Files.Where(f => !f.DefaultShaderPack).ToList();
+        Assert.Equal(8, journeyMapFiles.Count);
+        foreach (ExtraFileEntry file in journeyMapFiles)
         {
             Assert.Equal("journeymap/config/6.0", file.TargetDir);
             Assert.True(file.Overwrite);

@@ -64,7 +64,7 @@
 
 ## 5. `files[]` 항목 (셰이더팩·설정 확장용)
 
-추후 셰이더팩이나 서버 권장 설정 파일을 함께 배포할 때 사용합니다.
+기본 셰이더팩과 서버 권장 설정 파일을 함께 배포할 때 사용합니다.
 
 | 필드 | 타입 | 필수 | 설명 |
 | --- | --- | --- | --- |
@@ -80,3 +80,7 @@
 | `optional` | `boolean` | 예 | 선택 토글 가능 여부 (`false`면 필수 설치) |
 | `defaultEnabled` | `boolean` | 예 | `optional: true`일 때 기본 선택 여부 |
 | `overwrite` | `boolean` | 예 | `false`면 이미 파일이 있을 때 유지(유저 커스텀 설정 보호), `true`면 해시 검증 후 덮어쓰기 |
+| `requiresMod` | `string` | 아니오 | 지정한 모드 `id`가 설치 대상일 때만 이 파일을 설치 (예: `"iris"`) |
+| `defaultShaderPack` | `boolean` | 아니오 | `true`면 `config\iris.properties`의 `shaderPack`이 비어 있을 때 이 파일을 선택. 유저가 이미 고른 셰이더팩과 나머지 Iris 설정은 유지 |
+
+> Complementary Unbound는 라이선스상 파일을 수정하거나 직접 업로드해 배포할 수 없습니다. `url`은 반드시 Modrinth CDN을 사용하고, README의 출처 표기를 유지하세요.

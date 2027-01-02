@@ -63,6 +63,8 @@ ultirpg-installer/
    - 선택된 각 모드에 대해 기존 파일의 **SHA-256**(또는 폴백 SHA-512) 해시가 일치하면 다운로드를 건너뜁니다.
    - 새로 받아야 하는 파일은 `.downloading` 임시 파일로 스트리밍 다운로드한 뒤 해시를 검증하고 통과 시에만 원자적으로 최종 파일명으로 이동합니다. (실패/취소 시 `.downloading` 즉시 삭제)
    - 매니페스트에 등록된 선택 모드 중 유저가 체크 해제한 항목의 정확한 파일명이 `mods/`에 존재하면 정리합니다.
-   - 향후 셰이더팩/리소스팩/설정 파일 확장을 위해 `files[]` 항목도 동일한 해시 검증 및 `overwrite` 정책으로 `<gameDir>\<targetDir>`에 설치합니다.
+   - 기본 셰이더팩과 설정 파일 등 `files[]` 항목도 동일한 해시 검증 및 `overwrite` 정책으로 `<gameDir>\<targetDir>`에 설치합니다.
 5. **게임 기본 설정 및 권장 조작키 프리셋 강제 적용 (`GameOptionsService`)**
    - `<gameDir>\options.txt`에 매니페스트의 `gameOptions`(`lang:ko_kr`, `guiScale:4` 및 무충돌 `key_*` 조작키 프리셋)를 UTF-8(BOM 없음)으로 강제 적용해 기존 충돌 키를 초기화하며, 그래픽·FOV·마우스 감도·볼륨 등 나머지 유저 설정 줄은 그대로 보존합니다.
+6. **기본 셰이더팩 선택 (`IrisConfigService`)**
+   - Iris를 설치하고 유저가 고른 셰이더팩이 없을 때만 `<gameDir>\config\iris.properties`의 `shaderPack`을 `defaultShaderPack` 파일로 채웁니다.
